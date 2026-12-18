@@ -9,7 +9,7 @@ Biomedical signals such as ECG, EEG and neural signals have very low amplitudes 
 
 ## 1. Closed-Loop Preamplifier Architecture
 
-![Preamplifier Architecture](opamp.png)
+![Preamplifier Architecture](./opamp.png)
 
 *Fig. 1: Closed-loop capacitive cross-coupled preamplifier architecture.*
 
@@ -43,19 +43,21 @@ $$
 A = \frac{C_f}{C_f+C_{gs}}
 $$
 
+Here, Cgs represents the parasitic gate-to-source capacitance of the input transistor.
+
 ---
 
 ## 2. Conventional Telescopic OTA
 
-![Conventional Telescopic OTA](generalota.png)
+![Conventional Telescopic OTA](./GeneralOTA.png)
 
 *Fig. 2: Conventional two-stage telescopic OTA architecture.*
 
 The conventional telescopic OTA serves as the reference architecture for the proposed design.
 
-It consists of two amplification stages:
+It consists of two amplification stages.
 
-### First Stage
+### First Stage — Telescopic OTA
 
 - NMOS differential input pair.
 - NMOS cascode transistors.
@@ -64,7 +66,7 @@ It consists of two amplification stages:
 
 The first stage provides high voltage gain through increased output resistance.
 
-### Second Stage
+### Second Stage — Push-Pull Amplifier
 
 The second stage employs a push-pull amplifier configuration to improve the output voltage swing and contribute to the overall voltage gain.
 
@@ -76,13 +78,11 @@ These limitations motivate the modifications introduced in the proposed architec
 
 ## 3. Proposed Telescopic OTA Architecture
 
-![Proposed Telescopic OTA](proposedota.png)
+![Proposed Telescopic OTA](./propose_ota.jpeg)
 
-*Fig. 3: Proposed two-stage telescopic OTA with split-length transistors and cross-coupled PMOS loads.*
+*Fig. 3: Proposed two-stage telescopic OTA with split-length transistors and cross-coupled PMOS active loads.*
 
 The proposed OTA modifies the conventional telescopic architecture to achieve high gain while maintaining low power consumption.
-
-The architecture consists of two stages:
 
 ### Stage 1 — Enhanced Telescopic OTA
 
@@ -111,7 +111,7 @@ The combination of these two stages enables the OTA to achieve high amplificatio
 
 ## 4. Split-Length Transistor Technique
 
-![Split-Length Transistor Technique](split.png)
+![Split-Length Transistor Technique](./split.png)
 
 *Fig. 4: Implementation of the split-length transistor technique.*
 
@@ -149,7 +149,7 @@ The PMOS active load transistors M7 and M8 are cross-coupled to the opposite out
 
 This configuration introduces controlled positive feedback, which increases the effective output resistance of the OTA and consequently enhances its voltage gain.
 
-![Small-Signal Equivalent Circuit](eq.png)
+![Small-Signal Equivalent Circuit](./eq.png)
 
 *Fig. 5: Small-signal equivalent circuit illustrating the negative conductance introduced by cross-coupling.*
 
@@ -182,6 +182,13 @@ The negative conductance reduces the effective output conductance, thereby incre
 
 The cross-coupling strength must be appropriately designed to maintain stable circuit operation.
 
+### Advantages
+
+- Enhanced output resistance.
+- Increased voltage gain.
+- Reduced additional biasing requirements.
+- Gain enhancement without increasing the bias current.
+
 ---
 
 ## 6. Overall Voltage Gain
@@ -204,7 +211,7 @@ The proposed architecture combines transconductance enhancement and output resis
 ## 7. Conventional vs Proposed Architecture
 
 | Parameter | Conventional OTA | Proposed OTA |
-|---|---|---|
+| :--- | :--- | :--- |
 | Input stage | Conventional cascode | Split-length transistors |
 | Active load | Conventionally biased PMOS load | Cross-coupled PMOS load |
 | Biasing overhead | Higher | Reduced |
@@ -218,7 +225,7 @@ The proposed architecture combines transconductance enhancement and output resis
 ## 8. Key Design Techniques
 
 | Design Technique | Purpose |
-|---|---|
+| :--- | :--- |
 | Split-length transistors | Transconductance enhancement and reduced biasing overhead |
 | Cross-coupled PMOS load | Output resistance and gain enhancement |
 | Telescopic OTA | High first-stage voltage gain |
@@ -231,7 +238,7 @@ The proposed architecture combines transconductance enhancement and output resis
 ## 9. Design Specifications
 
 | Parameter | Value |
-|---|---|
+| :--- | :--- |
 | Technology | 180 nm CMOS |
 | Supply voltage | 1.8 V |
 | Bias current | 250 nA |
@@ -247,9 +254,8 @@ The proposed architecture combines transconductance enhancement and output resis
 
 The proposed preamplifier integrates split-length transistor techniques, cross-coupled PMOS active loads, a push-pull output stage and capacitive feedback to achieve a balance between voltage gain, noise performance and power consumption.
 
-The architecture is intended for low-power biomedical analog front ends used in ECG, EEG, neural recording and portable healthcare monitoring systems.
+The architecture is intended for low-power biomedical analog front ends used in ECG, EEG, neural recording, cochlear implants and portable healthcare monitoring systems.
 
 ---
 
 [Back to Main Repository](../README.md)
-
